@@ -1,0 +1,56 @@
+main:has(> .page) {
+  background: var(--stokka-paper);
+  padding: 28px 22px 32px;
+}
+
+@media (max-width: 359px) {
+  main:has(> .page) {
+    padding-inline: 18px;
+  }
+}
+
+.page > h1 {
+  margin-block: 0 12px;
+  font-size: 1.625rem;
+  font-weight: var(--stokka-bold);
+  line-height: var(--stokka-heading-line-height);
+}
+
+.page > .lead {
+  color: var(--stokka-muted);
+  line-height: 1.85;
+}
+
+.menu {
+  margin-block-start: 32px;
+}
+
+.menu .row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--stokka-target);
+  padding: 17px 2px;
+  border: 0;
+  border-block-end: var(--stokka-stroke) solid var(--stokka-border);
+  background: none;
+  color: var(--stokka-ink);
+  font-size: var(--stokka-text-sm);
+  font-weight: var(--stokka-normal);
+  line-height: var(--stokka-line-height);
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.row > svg {
+  color: var(--stokka-muted);
+}
+
+.menu .row:focus-visible {
+  outline: 3px solid var(--stokka-focus);
+  outline-offset: -3px;
+}

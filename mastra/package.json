@@ -1,0 +1,16 @@
+{
+  "name": "rolling-stock-meal-agent",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.22.0" },
+  "scripts": {
+    "start": "node src/start.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:transport": "node tests/transport-bridge.mjs",
+    "check": "node --check src/validation.mjs && node --check src/search.mjs && node --check src/proposal.mjs && node --check src/contract.mjs && node --check src/server.mjs && node --check src/start.mjs && node --check src/logging.mjs"
+  },
+  "dependencies": {
+    "@mastra/core": "1.66.0",
+    "zod": "4.4.3"
+  }
+}

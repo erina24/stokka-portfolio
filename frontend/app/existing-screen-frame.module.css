@@ -1,0 +1,31 @@
+.shell:global(.rs-app) {
+  overflow: hidden;
+}
+
+.shell .mockNotice {
+  margin-block-end: 8px;
+}
+
+@media print {
+  .shell:global(.rs-app) {
+    position: static;
+    overflow: visible;
+    background: white;
+  }
+
+  .shell > div {
+    display: block;
+    width: auto;
+    height: auto;
+    background: white;
+  }
+
+  .shell > div > :is(header, nav),
+  .mockNotice {
+    display: none !important;
+  }
+
+  .shell > div > main {
+    overflow: visible;
+  }
+}

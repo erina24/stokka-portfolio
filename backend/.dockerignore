@@ -1,0 +1,25 @@
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.git/
+**/node_modules/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage*
+**/htmlcov/
+**/*.log
+
+# Keep example variable names, but never copy local environment files or keys.
+**/.env*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*service-account*.json
+**/*serviceAccount*.json
+**/credentials*.json
+**/secrets/
+
+# カバレッジの設定ファイルはDockerに含める
+!**/.coveragerc

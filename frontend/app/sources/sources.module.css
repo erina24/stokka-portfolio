@@ -1,0 +1,28 @@
+/* 情報の出典(UI-014)。カードの見た目は在庫の画面にそろえる */
+.content {
+  display: block;
+}
+
+.section {
+  border: 1px solid var(--rs-line, #eadfca);
+  border-radius: 14px;
+  background: #fff;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.heading {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.list {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.allergy {
+  margin-top: 18px;
+}

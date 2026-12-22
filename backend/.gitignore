@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# チェック実行時に作られるファイル
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

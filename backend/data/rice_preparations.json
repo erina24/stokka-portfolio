@@ -1,0 +1,8 @@
+{
+ "_note": "ごはんの用意(12/2・ゆりさんと合意)。recipes.json の rice を持つレシピは、ここに書いた用意と組み合わせた版を seed で足す。code は「もとの code-用意」(例:R019-alpha_rice)",
+ "preparations": [
+  {"code": "alpha_rice", "label": "アルファ米", "ingredient": {"name": "アルファ米 白飯", "from_stock": true, "subcategory_code": "alpha_rice", "amount": 1, "unit_code": "bag"}, "uses_fire": false, "uses_microwave": false, "cooking_method": "非加熱", "cook_minutes": 10, "cooking_water_ml": 160, "steps": ["アルファ米の袋に水を線まで入れてまぜ、袋の表示の時間だけおく"], "note": "調理時間に、アルファ米をもどす時間は入っていません。水の量ともどす時間は、袋の表示を見てください"},
+  {"code": "frozen_rice", "label": "冷凍ご飯", "ingredient": {"name": "冷凍ご飯", "from_stock": true, "subcategory_code": "frozen_staples", "amount": 1, "unit_code": "piece"}, "uses_fire": false, "uses_microwave": true, "cooking_method": "電子レンジ", "cook_minutes": 3, "cooking_water_ml": 0, "steps": ["冷凍ご飯を、表示どおり電子レンジで温める"], "note": "停電のときは、冷凍庫の物から先に使う(電子レンジが使えないときは作れない)"},
+  {"code": "packaged_rice", "label": "パックご飯", "ingredient": {"name": "パックご飯", "from_stock": true, "subcategory_code": "packaged_rice", "amount": 1, "unit_code": "piece"}, "uses_fire": false, "uses_microwave": true, "cooking_method": "電子レンジ", "cook_minutes": 2, "cooking_water_ml": 0, "steps": ["パックご飯を、表示どおり電子レンジで温める"], "note": null}
+ ]
+}

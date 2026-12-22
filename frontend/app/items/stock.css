@@ -1,0 +1,604 @@
+/* 在庫まわりの画面(/items)の見た目。
+   えなさんの D案モック(STOKKA D案 全画面モック)の色・形にそろえています。
+   色はここの変数にまとめているので、変えるときはここだけ直します。 */
+.rs-app {
+  --rs-bg: #fffdf6; /* 画面のうしろ(うすいクリーム) */
+  --rs-paper: #ffffff; /* カード・入力欄 */
+  --rs-ink: #20354e; /* 文字(紺) */
+  --rs-muted: #56677b; /* うすい文字 */
+  --rs-accent: #fff3c7; /* うすい黄色(選んでいるタブなど) */
+  --rs-button: #f6d356; /* 黄色のボタン */
+  --rs-button-ink: #24364d;
+  --rs-line: #eee8d8; /* 線 */
+  --rs-soon: #fff0e5; /* 1か月以内のカード */
+  --rs-soon-line: #eeddd1;
+  --rs-danger: #9d4934; /* 期限・エラーの文字 */
+
+  color-scheme: light;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--rs-bg);
+  color: var(--rs-ink);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.rs-app * {
+  box-sizing: border-box;
+}
+.rs-app button,
+.rs-app input,
+.rs-app select {
+  font: inherit;
+}
+.rs-app :focus-visible {
+  outline: 3px solid #54829b;
+  outline-offset: 2px;
+}
+
+/* 上(ヘッダー) */
+.rs-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px max(16px, calc(50% - 264px));
+  background: var(--rs-paper);
+  border-bottom: 1px solid var(--rs-line);
+}
+.rs-title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-end: auto;
+  color: var(--rs-ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rs-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: 6px;
+}
+.rs-mock {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--rs-accent);
+  color: var(--rs-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.rs-settings-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--rs-muted);
+}
+.rs-settings-btn[aria-current="page"] {
+  background: var(--rs-accent);
+  color: var(--rs-ink);
+}
+.rs-photo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #efe2b2;
+  border-radius: 999px;
+  background: var(--rs-accent);
+  color: var(--rs-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+a.rs-photo-btn,
+a.rs-chip {
+  text-decoration: none;
+}
+.rs-photo-btn:disabled,
+.rs-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rs-main {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 18px 20px 120px;
+}
+.rs-h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+}
+.rs-lead {
+  margin: 6px 0 18px;
+  color: var(--rs-muted);
+  font-size: 13px;
+}
+.rs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 14px;
+  color: var(--rs-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* 下(タブ) */
+.rs-tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  /* 下のタブは4つ(ホーム・在庫・ごはん・3日分。画面設計 4-1・#145) */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 160px));
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 10px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rs-line);
+  background: var(--rs-paper);
+}
+.rs-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 53px;
+  padding: 7px 1px;
+  border-radius: 12px;
+  color: var(--rs-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+.rs-tab.active {
+  background: var(--rs-accent);
+  color: var(--rs-ink);
+  font-weight: 600;
+}
+.rs-tab.disabled {
+  opacity: 0.45;
+}
+
+/* ボタン */
+.rs-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--rs-line);
+  border-radius: 11px;
+  background: var(--rs-button);
+  color: var(--rs-button-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.rs-btn-sub {
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+}
+.rs-action-stack {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+/* 一覧 */
+.rs-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rs-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 72px;
+  padding: 13px;
+  border: 1px solid var(--rs-line);
+  border-radius: 12px;
+  background: var(--rs-paper);
+}
+.rs-card.soon {
+  border-color: var(--rs-soon-line);
+  background: var(--rs-soon);
+}
+/* 行を押すと「備蓄を修正」を開く(モック v1.0) */
+a.rs-card {
+  color: inherit;
+  text-decoration: none;
+}
+a.rs-card:focus-visible {
+  outline: 3px solid var(--rs-button-ink);
+  outline-offset: 2px;
+}
+.rs-card-main {
+  min-width: 0;
+}
+.rs-card b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  word-break: break-all;
+}
+.rs-card small {
+  display: block;
+  margin-top: 1px;
+  color: var(--rs-muted);
+  font-size: 13px;
+}
+.rs-days {
+  flex-shrink: 0;
+  color: var(--rs-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rs-card.soon .rs-days {
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  color: var(--rs-danger);
+  font-weight: 600;
+}
+.rs-card .rs-days.expired {
+  background: #ffe6df;
+  color: #8b3228;
+}
+
+/* 備蓄状況(D案モック v1.0) */
+.rs-status {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid #eee5c7;
+  border-radius: 17px;
+  background: #fffbea;
+  overflow-wrap: anywhere;
+}
+.rs-status h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.rs-status p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.rs-status .rs-status-alert {
+  color: var(--rs-danger);
+  font-weight: 600;
+}
+.rs-status .rs-btn {
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+/* 分類のボタン(すべて・魚・主食・おかず) */
+.rs-filter {
+  margin: 15px 0;
+}
+.rs-filter .rs-chip {
+  min-height: 44px;
+  cursor: pointer;
+}
+.rs-filter .rs-chip[aria-pressed="true"] {
+  border-color: var(--rs-button);
+  background: #fffbea;
+  color: var(--rs-ink);
+}
+
+.rs-empty {
+  padding: 30px 0 8px;
+  color: var(--rs-muted);
+  text-align: center;
+}
+.rs-empty p {
+  margin: 14px 0 0;
+  color: var(--rs-ink);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.rs-message {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: #fff0ec;
+  color: var(--rs-danger);
+  text-align: center;
+}
+.rs-message p {
+  margin: 0;
+}
+.rs-loading {
+  color: var(--rs-muted);
+  text-align: center;
+}
+
+/* 下に出す短いメッセージ */
+.rs-toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  z-index: 20;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--rs-ink);
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+/* 登録の入れ方(写真・食品から選ぶ) */
+.rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.rs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid var(--rs-line);
+  border-radius: 99px;
+  background: var(--rs-paper);
+  color: var(--rs-muted);
+  font-size: 12px;
+}
+
+/* 入力欄 */
+.rs-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 23px;
+}
+/* 保存中・確認中に入力をまとめて止めるための枠(見た目は変えない) */
+.rs-lock {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rs-lock:disabled {
+  opacity: 0.6;
+}
+.rs-save-error a {
+  color: inherit;
+  font-weight: 700;
+}
+.rs-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+.rs-field > label,
+.rs-field > legend {
+  padding: 0;
+  font-weight: 500;
+}
+.rs-field em {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--rs-accent);
+  color: var(--rs-button-ink);
+  font-size: 11px;
+  font-style: normal;
+  vertical-align: 1px;
+}
+.rs-app input:not([type="radio"]):not([type="checkbox"]),
+.rs-app select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 11px;
+  border: 1px solid var(--rs-line);
+  border-radius: 9px;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font-size: 16px;
+}
+.rs-app input:focus,
+.rs-app select:focus {
+  outline: 2px solid #9bb9c6;
+  outline-offset: 1px;
+}
+.rs-app [aria-invalid="true"] {
+  border-color: var(--rs-danger) !important;
+}
+.rs-sub-input {
+  margin-top: 4px;
+}
+.rs-error {
+  margin: 0;
+  color: var(--rs-danger);
+  font-size: 13px;
+}
+.rs-save-error {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff0ec;
+}
+.rs-save-error p {
+  margin: 0;
+}
+.rs-save-error ul {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
+/* api モードで選択肢を読みこむまで・読みこめなかったとき */
+.rs-loading {
+  margin: 24px 0;
+  color: var(--rs-muted);
+}
+.rs-load-error {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff0ec;
+  color: var(--rs-danger);
+}
+.rs-load-error p {
+  margin: 0;
+}
+.rs-hint {
+  margin: 0;
+  color: var(--rs-muted);
+  font-size: 13px;
+}
+.rs-segment {
+  display: flex;
+  gap: 8px;
+}
+.rs-segment label {
+  flex: 1;
+  padding: 10px 4px;
+  border: 1px solid var(--rs-line);
+  border-radius: 10px;
+  background: var(--rs-paper);
+  color: var(--rs-muted);
+  text-align: center;
+  cursor: pointer;
+}
+.rs-segment label.on {
+  border-color: var(--rs-button);
+  background: var(--rs-accent);
+  color: var(--rs-ink);
+  font-weight: 600;
+}
+.rs-segment[aria-invalid="true"] label {
+  border-color: var(--rs-danger);
+}
+.rs-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.rs-qty {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px 1.2fr;
+  gap: 6px;
+}
+.rs-qty button {
+  border: 1px solid var(--rs-line);
+  border-radius: 9px;
+  background: var(--rs-accent);
+  color: var(--rs-ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+.rs-qty input {
+  text-align: center;
+}
+.rs-expiry-row,
+.rs-content {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+}
+.rs-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.rs-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--rs-button-ink);
+}
+.rs-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 9px;
+}
+
+/* 確認のポップアップ */
+.rs-dialog-back {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(24, 37, 30, 0.4);
+}
+.rs-dialog {
+  width: min(100%, 400px);
+  padding: 24px;
+  border: 1px solid #d9dfd3;
+  border-radius: 20px;
+  background: var(--rs-paper);
+  box-shadow: 0 24px 80px rgba(20, 34, 24, 0.2);
+}
+.rs-dialog p {
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.rs-dialog .rs-dialog-sub {
+  margin-top: -8px;
+  font-weight: 400;
+}
+
+/* 「この備蓄を削除」(モック v1.0 の danger-button と同じ色) */
+.rs-btn-danger {
+  margin-top: 12px;
+  border-color: #efc6b8;
+  background: #fff4f0;
+  color: var(--rs-danger);
+}
+.rs-dialog .rs-btn-danger {
+  margin-top: 0;
+}
+
+/* せまいスマホでは、写真ボタンの左右の余白をつめる */
+@media (max-width: 369px) {
+  .rs-photo-btn {
+    padding-inline: 8px;
+  }
+}

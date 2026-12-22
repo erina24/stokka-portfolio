@@ -1,0 +1,252 @@
+/* UI-011 プラン選択。最新モック(全画面改善案 v1.0)に合わせる。色は共通 UI(--stokka-*)を使う */
+
+/* 縦1列に並べる(rs-content は2列なので使わない・12/9) */
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+/* 背景はモックのように白、上下の余白は家族設定と同じ */
+main:has(> .page) {
+  background: var(--stokka-paper, #fff);
+  padding: 20px 22px 32px;
+}
+
+.page p {
+  margin: 0;
+}
+
+/* 「戻る」は家族設定の画面と同じ形(押しやすい高さ 44px) */
+.page .back {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  padding: 0;
+}
+
+/* 見出しの左にカードのアイコン */
+.page .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+/* お試しの案内:1行目(残りの日数)は太字、2行目は小さく(12/9) */
+.trial {
+  padding: 14px 16px;
+  border-radius: var(--stokka-radius, 12px);
+  background: var(--stokka-accent, #fff0b4);
+}
+
+.trialHead {
+  font-weight: var(--stokka-bold, 700);
+}
+
+.trial p + p {
+  margin-top: 4px;
+  font-size: var(--stokka-text-sm, 0.8125rem);
+}
+
+/* 今月の利用回数(開いて見る) */
+.usage {
+  padding: 12px 16px;
+  border: 1px solid var(--stokka-border, #eee8d8);
+  border-radius: var(--stokka-radius, 12px);
+  background: var(--stokka-paper, #fff);
+}
+
+.usage summary {
+  cursor: pointer;
+  font-weight: var(--stokka-bold, 700);
+}
+
+.usage p {
+  margin-top: 8px;
+}
+
+/* 有料プラン(ライト):黄色の枠と、うすい黄色の背景 */
+.paid {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid #d9b13c;
+  border-radius: var(--stokka-card-radius, 17px);
+  background: linear-gradient(#fff6d6, #fffbea);
+}
+
+.ribbon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e8c450;
+  font-size: var(--stokka-text-sm, 0.8125rem);
+  font-weight: var(--stokka-bold, 700);
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.planHead h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.free .planHead h2 {
+  font-size: 1.25rem;
+}
+
+.tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--stokka-accent, #fff0b4);
+  font-size: var(--stokka-text-sm, 0.8125rem);
+  font-weight: var(--stokka-bold, 700);
+}
+
+.price {
+  font-weight: var(--stokka-bold, 700);
+}
+
+.price strong {
+  margin: 0 2px 0 4px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.catch {
+  color: var(--stokka-muted, #54677a);
+  font-weight: var(--stokka-bold, 700);
+}
+
+/* 有料の機能(アイコン+見出し+説明) */
+.feature {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #f0dc94;
+  border-radius: var(--stokka-radius, 12px);
+  background: var(--stokka-paper, #fff);
+}
+
+.feature > svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* 見出しと説明は、モックのように少し小さめ(12/14 ひとみ) */
+.feature h3 {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+}
+
+.feature p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* 太字の部分は「、」のあとで必ず改行して、1つのかたまりで出す(途中で折れないように・12/14 ひとみ) */
+.feature .point {
+  display: block;
+}
+
+/* 回数の2つのタイル */
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.counts > div {
+  padding: 10px 12px;
+  border-radius: var(--stokka-radius, 12px);
+  background: #fffdf3;
+}
+
+.countLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--stokka-text-sm, 0.8125rem);
+}
+
+.countValue {
+  font-size: 1.4rem;
+  font-weight: var(--stokka-bold, 700);
+}
+
+/* 無料プラン:白いカード */
+.free {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--stokka-border, #eee8d8);
+  border-radius: var(--stokka-card-radius, 17px);
+  background: var(--stokka-paper, #fff);
+}
+
+.muted {
+  color: var(--stokka-muted, #54677a);
+  font-size: var(--stokka-text-sm, 0.8125rem);
+}
+
+/* テストの注意:灰色の箱 */
+.testNote {
+  padding: 10px 14px;
+  border-radius: var(--stokka-radius, 12px);
+  background: #edf1f4;
+  font-size: var(--stokka-text-sm, 0.8125rem);
+  font-weight: var(--stokka-bold, 700);
+}
+
+/* 申し込みの確認(モック:月額 → 使える機能 → 自動更新・解約・返金 → ボタン2つ) */
+.dialog {
+  display: grid;
+  gap: 12px;
+  /* 小さいスマホでも下のボタンまで届くように、画面に収まる高さにして中をスクロール(#245 えなさん) */
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: var(--stokka-heading, 1.125rem);
+}
+
+.dialog p {
+  margin: 0;
+}
+
+.dialogPrice {
+  font-size: 1.6rem;
+  font-weight: var(--stokka-bold, 700);
+}
+
+.terms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--stokka-radius, 12px);
+  background: #fff6d6;
+}
+
+.terms dt {
+  font-weight: var(--stokka-bold, 700);
+}
+
+.terms dd {
+  margin: 2px 0 0;
+}
+
+.dialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

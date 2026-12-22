@@ -1,0 +1,5 @@
+# The Auth Emulator build only needs its Dockerfile and firebase.json.
+**
+!firebase.json
+!firebase/
+!firebase/Dockerfile

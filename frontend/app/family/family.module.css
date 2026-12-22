@@ -1,0 +1,142 @@
+/* 家族の条件(UI-004)。色・ボタンは在庫の画面(stock.css)と同じものを使う */
+/* 家族1人ぶんのカード。共通のカード(ui.card)に、最新モックの灰色の背景を重ねる */
+.page .card {
+  border: 0;
+  border-radius: var(--stokka-card-radius, 17px);
+  background: #f5f5f2;
+  padding: 20px;
+  margin-top: 16px;
+  display: grid;
+  gap: var(--stokka-gap, 12px);
+}
+
+/* 見出しの左に人のアイコン。見出しと案内文の間・案内文とカードの間は、最新モックのように少し広く */
+.page .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px 14px;
+}
+
+.page .title + :global(.rs-lead) {
+  margin-block-end: 22px;
+}
+
+/* 「戻る」は押しやすい高さ(44px)のまま、下の余白をなくして上のすき間を減らす(登録の画面と同じ形) */
+.page .back {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  padding: 0;
+}
+
+/* 自由入力の「追加」ボタンは、入力欄の横に小さく置く */
+.addButton {
+  width: auto;
+  flex: none;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 48px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--stokka-heading, 1.125rem);
+  font-weight: var(--stokka-bold, 700);
+}
+
+/* ゴミ箱は、最新モックのように枠なしのアイコンだけ */
+.page .trash {
+  border: 0;
+  background: none;
+  color: var(--stokka-muted, #54677a);
+}
+
+/* 苦手な食材のグループは、カードの中の一段明るい箱(最新モック) */
+.group {
+  border: 0;
+  border-radius: var(--stokka-radius, 12px);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 14px 16px;
+  margin-top: 8px;
+}
+
+.group summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0;
+}
+
+.freeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.freeRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.allergy {
+  margin-top: 18px;
+}
+
+/* 全体を包む fieldset の枠を消す(さわれなくするためだけに使う) */
+.lock {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.trialAction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 在庫の画面用の .rs-form がつける上のすき間(23px)を、家族の画面では消す */
+main > form.page {
+  margin-top: 0;
+}
+
+/* 本文は白い背景(最新モック・設定の画面と同じ書き方) */
+main:has(> .page) {
+  background: var(--stokka-paper, #fff);
+  padding: 20px 22px 32px;
+}
+
+@media (max-width: 359px) {
+  main:has(> .page) {
+    padding-inline: 18px;
+  }
+}
+
+/* 入力欄の見出しは太字(共通の枠の文字の指定より強くする・#233 ぱんさんのヒント) */
+.page :is(label, legend) {
+  font-weight: var(--stokka-bold, 700);
+  color: var(--stokka-ink, #20354e);
+}
+
+.page .group summary {
+  font-weight: var(--stokka-bold, 700);
+}

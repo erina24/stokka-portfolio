@@ -1,0 +1,340 @@
+:global(.rs-app):has(> div > main > .registration) {
+  background: #fff;
+}
+
+:global(.rs-app) > div:has(> main > .registration) {
+  width: min(100%, 460px);
+  background: #fff;
+}
+
+main:has(> .registration) {
+  padding-block: 28px 32px;
+  padding-inline: clamp(18px, 5.641vw, 22px);
+}
+
+.registration {
+  background: var(--stokka-paper);
+}
+
+.registration .back {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0;
+}
+
+.registration .photoForm {
+  margin-block: 22px 0;
+  padding: 0;
+  border: 0;
+}
+
+.registration .photoForm fieldset,
+.photoGrid,
+.slot,
+.methods {
+  display: grid;
+  gap: var(--stokka-gap);
+  min-width: 0;
+}
+
+.photoGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slot {
+  align-content: start;
+}
+
+.registration .photoTile {
+  display: flex;
+  flex-direction: column;
+  min-height: 159px;
+  padding: 12px;
+  border-style: dashed;
+  border-color: #b4c1a9;
+  border-radius: 13px;
+  background: #fff3c7;
+  text-align: center;
+  gap: 7px;
+  font-size: var(--stokka-text);
+  font-weight: var(--stokka-normal);
+  line-height: var(--stokka-line-height);
+}
+
+.photoTile img {
+  max-width: 100%;
+  height: 56px;
+  object-fit: contain;
+}
+
+.photoTile span,
+.methods small {
+  color: var(--stokka-muted);
+  font-size: var(--stokka-text-sm);
+}
+
+.registration .method {
+  display: flex;
+  align-items: center;
+  gap: var(--stokka-gap);
+  min-height: 44px;
+  width: 100%;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.method svg {
+  flex: none;
+}
+
+.method > span:not(.methodIcon) {
+  flex: 1;
+}
+
+.methodIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: #fff3c7;
+}
+
+.fieldGlyph {
+  display: inline-flex;
+  margin-inline-end: 5px;
+  vertical-align: text-bottom;
+}
+
+.methods small {
+  display: block;
+}
+
+.registration .sourceDialog {
+  width: min(100% - 32px, 390px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  border: 1px solid #eee5c7;
+  border-radius: 20px;
+  margin: auto;
+  font-size: 1rem;
+  line-height: normal;
+  background: var(--stokka-paper);
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+.sourceDialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(32 46 38 / 42%);
+}
+
+.sourceDialog button {
+  width: 100%;
+}
+
+.registration :global(.rs-form)[hidden] {
+  display: none;
+}
+
+.registration :global(.rs-field) :is(input, select) {
+  font-size: var(--stokka-control-text);
+}
+
+.registration h1 {
+  font-size: 1.625rem;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  margin-block: 0 12px;
+}
+
+.photoPanel > summary {
+  padding-block: 8px;
+  color: var(--stokka-muted);
+  cursor: pointer;
+}
+
+.photoPanel > summary[hidden] {
+  display: none;
+}
+
+.photoForm legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--stokka-heading);
+  font-weight: var(--stokka-bold);
+  margin-block-end: 10px;
+}
+
+.registration .photoLead {
+  margin-block-end: 14px;
+  color: var(--stokka-muted);
+  line-height: 1.85;
+}
+
+.registration .photoTile strong {
+  font-weight: var(--stokka-normal);
+}
+
+.methods {
+  gap: 10px;
+  margin-block-start: 22px;
+}
+
+.methods > :is(div, button) {
+  padding: 17px;
+  border-radius: 16px;
+  min-height: 85px;
+}
+
+.registration .method {
+  gap: 14px;
+  font-size: var(--stokka-text);
+  line-height: var(--stokka-line-height);
+}
+
+.sourceDialog h2 {
+  font-size: 1.1875rem;
+  margin: 0 0 15px;
+}
+
+.sourceDialog button:not(.closeSource) {
+  display: flex;
+  min-height: 62px;
+  padding: 12px;
+  gap: 12px;
+  text-align: start;
+  border-color: #e9dfc4;
+  background: var(--stokka-bg);
+}
+
+.sourceDialog button:not(.closeSource) + button:not(.closeSource) {
+  margin-block-start: 10px;
+}
+
+.sourceDialog button strong {
+  flex: 1;
+}
+
+.sourceDialog button svg {
+  flex: none;
+}
+
+.registration .sourceDialog .closeSource {
+  display: flex;
+  min-height: 46px;
+  margin-block-start: 32px;
+  border-radius: 9px;
+  font-size: var(--stokka-text);
+  font-weight: var(--stokka-bold);
+  box-shadow: none;
+}
+
+.loadingPanel[data-reading="true"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 45px;
+}
+
+.loadingPanel > svg {
+  margin-block-end: 20px;
+}
+
+.loadingPanel p {
+  color: var(--stokka-muted);
+  font-size: var(--stokka-text-sm);
+  line-height: 1.8;
+}
+
+.reviewDecision {
+  display: flex;
+  justify-content: center;
+  margin-block: 16px;
+}
+
+.registration .reviewNotice {
+  margin-block: 15px 14px;
+  padding: 12px;
+  background: #fff3c7;
+  border-radius: 13px;
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+.registration :global(.rs-form) {
+  margin-block-start: 20px;
+}
+
+.registration :global(.rs-form) :global(.rs-lock) {
+  gap: 20px;
+}
+
+.registration :global(.rs-field) {
+  gap: 9px;
+}
+
+.registration :global(.rs-field) label,
+.registration :global(.rs-field) > .managementLegend {
+  font-weight: var(--stokka-bold);
+}
+
+.registration :global(.rs-field) :is(input, select):not([type="checkbox"], [type="radio"]) {
+  min-height: 48px;
+  padding: 10px 11px;
+  background: var(--stokka-paper);
+  border-radius: 10px;
+  border-color: #cdd6d6;
+  font-weight: var(--stokka-bold);
+}
+
+.registration :global(.rs-field) input:not([type="checkbox"], [type="radio"]) {
+  min-height: 50px;
+  line-height: 1.75;
+}
+
+.registration :global(.rs-field) select {
+  line-height: normal;
+}
+
+.registration :global(.rs-hint) {
+  line-height: 1.8;
+}
+
+.registration :global(.rs-field) [aria-invalid="true"] {
+  border-color: var(--stokka-error);
+}
+
+.classificationHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+button.back {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.back:disabled {
+  cursor: default;
+}
+
+/* 保存・削除のボタンの文字は太く(12/12 最新モック: 保存 .primary は太字、削除 .danger-button は 600)。
+   .rs-app button { font: inherit } に負けないよう .registration を前に付ける */
+.registration :global(.rs-btn:not(.rs-btn-sub)) {
+  font-weight: 700;
+}
+
+.registration :global(.rs-btn.rs-btn-danger) {
+  font-weight: 600;
+}

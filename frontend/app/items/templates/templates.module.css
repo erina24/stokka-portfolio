@@ -1,0 +1,53 @@
+/* 12/12 最新モックの .templates / .template と同じ形(灰色のカード・枠なし・名前は太字) */
+
+/* 画面の背景は白・幅 460px(ストック一覧・おすすめの備蓄と同じ形) */
+:global(.rs-app):has(.templates) {
+  background: #fff;
+}
+
+:global(.rs-app) > div:has(.templates) {
+  width: min(100%, 460px);
+  background: #fff;
+}
+
+main:has(.templates) {
+  padding: 28px clamp(18px, 5.64vw, 22px) 32px;
+}
+.templates {
+  display: grid;
+  gap: 12px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.template {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #f6f7f4;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.template > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.template b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.template small {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--rs-muted);
+}

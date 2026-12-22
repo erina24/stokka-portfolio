@@ -1,0 +1,9 @@
+# Only the runtime package and source are needed in the image.
+**
+!package.json
+!package-lock.json
+!src/
+!src/**/
+!src/**/*.mjs
+src/**/.*
+src/**/*.test.mjs

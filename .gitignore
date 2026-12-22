@@ -1,0 +1,36 @@
+# Frontend generated files (#49 と同じ設定)
+/frontend/node_modules/
+/frontend/.next/
+
+# Local configuration and credentials; examples contain no real secrets.
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+credentials*.json
+
+# Public portfolio copy: never include local data or generated artifacts.
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/.venv/
+**/.pytest_cache/
+**/.DS_Store
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+.env*
+!.env.example
+!**/.env.example
+*.p12
+*.pfx
+*.jks
+*firebase-adminsdk*.json
+review.override.yaml

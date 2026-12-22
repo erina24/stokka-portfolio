@@ -1,0 +1,297 @@
+/* ストック一覧(UI-005)の見た目。12/12 最新モック「ストック一覧」に合わせる。
+   ヘッダー・下タブ・文字・色の変数は共通(ExistingScreenFrame・shared-ui)を使い、ここでは変えない。
+   おすすめの備蓄(recommended.module.css)と同じく、この画面だけ白い背景・広めの余白にする。 */
+:global(.rs-app):has(> div > main > .page) {
+  background: #fff;
+}
+
+:global(.rs-app) > div:has(> main > .page) {
+  width: min(100%, 460px);
+  background: #fff;
+}
+
+main:has(> .page) {
+  padding: 28px clamp(18px, 5.64vw, 22px) 32px;
+}
+
+.page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.page .heading {
+  margin: 0 0 12px;
+  font-size: 1.625rem;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+
+.page .lead {
+  margin: 0 0 26px;
+  color: var(--stokka-muted);
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+/* 備蓄状況 */
+.status {
+  margin: 20px 0 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f7f8f4;
+}
+
+.statusHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.page .statusHead h2 {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.context {
+  color: var(--stokka-muted);
+  font-size: 0.75rem;
+}
+
+.counts {
+  margin: 4px 0 8px !important;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.counts strong {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alert {
+  margin: 0 0 8px !important;
+  color: #a33f30;
+  font-size: 0.8125rem;
+  font-weight: var(--stokka-bold);
+  line-height: 1.7;
+}
+
+.page .statusLink {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid #dfe5de;
+  background: transparent;
+  color: var(--stokka-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+}
+
+.statusLink:disabled {
+  opacity: 0.55;
+}
+
+/* 分類・タグでしぼるボタン */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.page .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--stokka-border);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--stokka-muted);
+  font: inherit;
+  font-size: 0.6875rem;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.page .chip[aria-pressed="true"] {
+  border-color: var(--stokka-yellow);
+  background: #fffbea;
+  color: var(--stokka-ink);
+}
+
+.page .chip svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.tagChips {
+  margin-top: -6px;
+}
+
+/* 一覧 */
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e3e8e5;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card.soon {
+  padding: 13px 12px;
+  border: 1px solid #efd7cb;
+  border-radius: 16px;
+  background: #fff1e9;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--stokka-focus);
+  outline-offset: 2px;
+}
+
+.art {
+  width: 48px;
+  height: 46px;
+}
+
+.art img {
+  width: 100%;
+  height: 100%;
+}
+
+.info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  flex: 1 1 130px;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: var(--stokka-bold);
+  line-height: 1.5;
+}
+
+.amount {
+  font-size: 0.875rem;
+  font-weight: var(--stokka-bold);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.expiry,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  color: var(--stokka-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.footer {
+  gap: 6px 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fff2dc;
+  color: #86541d;
+  font-size: 0.6875rem;
+  font-weight: var(--stokka-bold);
+  line-height: 1.5;
+}
+
+.badge.expired {
+  background: #ffe2dc;
+  color: #a33f30;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tags span {
+  padding: 1px 6px;
+  border-radius: 12px;
+  background: #edf3e8;
+  color: #48634d;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.empty {
+  padding: 30px 0 8px;
+  color: var(--stokka-muted);
+  text-align: center;
+}
+
+.empty p {
+  margin-top: 14px !important;
+  color: var(--stokka-ink);
+  line-height: 1.9;
+}
+
+/* 下のボタン */
+.actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.actions :global(.rs-btn) {
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 359px) {
+  .card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .art {
+    width: 42px;
+  }
+  .name {
+    flex-basis: 110px;
+  }
+}

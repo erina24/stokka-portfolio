@@ -1,0 +1,19 @@
+fastapi
+python-multipart
+uvicorn[standard]
+psycopg[binary]
+redis
+firebase-admin
+sqlalchemy
+alembic
+stripe
+pillow-heif==1.8.1
+# Internal HTTP: verified Python 3.12 / asyncio / HTTP/1.1 dependency snapshot.
+# This does not lock unrelated application dependencies or optional HTTP extras.
+httpx2==2.16.2
+httpcore2==2.16.2
+anyio==4.16.0
+idna==3.20
+truststore==0.10.5
+h11==0.16.0
+typing-extensions==4.16.0

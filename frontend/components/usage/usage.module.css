@@ -1,0 +1,16 @@
+/* のこり回数のお知らせ(#41):目立つよう、淡い黄色の丸いラベルにする(色・文字は共通の変数) */
+.notice {
+  justify-self: start;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--stokka-accent);
+  color: var(--stokka-ink);
+  font-size: var(--stokka-text);
+  font-weight: var(--stokka-bold);
+  line-height: var(--stokka-line-height);
+}

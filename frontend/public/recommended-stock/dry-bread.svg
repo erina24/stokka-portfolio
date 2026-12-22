@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" aria-hidden="true" focusable="false">
+<ellipse cx="80" cy="122" rx="53" ry="6" fill="#dedecb" opacity=".45"/>
+<ellipse cx="80" cy="91" rx="61" ry="31" fill="#f48570"/>
+<ellipse cx="80" cy="87" rx="57" ry="28" fill="#fffdf2"/>
+<ellipse cx="80" cy="87" rx="47" ry="22" fill="#f8ecd3"/>
+<g transform="rotate(-16 57 69)">
+<rect x="30" y="43" width="48" height="52" rx="9" fill="#c69d66"/>
+<rect x="30" y="38" width="48" height="51" rx="9" fill="#e8c58e"/>
+<g fill="#b58b58">
+<circle cx="43" cy="51" r="2.1"/>
+<circle cx="64" cy="51" r="2.1"/>
+<circle cx="43" cy="65" r="2.1"/>
+<circle cx="64" cy="65" r="2.1"/>
+<circle cx="43" cy="78" r="2.1"/>
+<circle cx="64" cy="78" r="2.1"/>
+</g>
+</g>
+<g transform="rotate(13 101 78)">
+<rect x="76" y="55" width="49" height="51" rx="9" fill="#c69d66"/>
+<rect x="76" y="49" width="49" height="51" rx="9" fill="#f0d5a5"/>
+<g fill="#ba925f">
+<circle cx="89" cy="62" r="2.1"/>
+<circle cx="111" cy="62" r="2.1"/>
+<circle cx="89" cy="76" r="2.1"/>
+<circle cx="111" cy="76" r="2.1"/>
+<circle cx="89" cy="89" r="2.1"/>
+<circle cx="111" cy="89" r="2.1"/>
+</g>
+</g>
+<circle cx="61" cy="109" r="2" fill="#d3ac77"/>
+<circle cx="69" cy="105" r="1.5" fill="#d3ac77"/>
+</svg>

@@ -1,0 +1,14 @@
+# インストール済みのパッケージ
+node_modules/
+
+# Next.jsの生成ファイル
+.next/
+out/
+next-env.d.ts
+
+# npmが自動管理するファイル
+package-lock.json
+
+# 環境変数の設定ファイル
+.env
+.env.*

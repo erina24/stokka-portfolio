@@ -1,0 +1,28 @@
+.stack {
+  display: grid;
+  gap: var(--stokka-gap);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.categories li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  font-size: var(--stokka-text-sm);
+}

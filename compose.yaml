@@ -1,0 +1,152 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rolling_stock_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root
+        .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:8.2
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      LOG_ENV: ${LOG_ENV:-production}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-dev}:${POSTGRES_PASSWORD:?Set
+        POSTGRES_PASSWORD in the root .env}@postgres:5432/${POSTGRES_DB:-rolling_stock_dev}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost:3002}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-demo-rolling-stock}
+      FIREBASE_AUTH_EMULATOR_HOST: ${FIREBASE_AUTH_EMULATOR_HOST:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_ID_LIGHT: ${STRIPE_PRICE_ID_LIGHT:-}
+      STRIPE_PRICE_ID_FAMILY: ${STRIPE_PRICE_ID_FAMILY:-}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3002}
+      # Local meal-agent integration. Backend does not depend on Mastra at startup.
+      MEAL_AGENT_ENABLED: ${MEAL_AGENT_ENABLED:-0}
+      MASTRA_GENERATE_URL: ${MASTRA_GENERATE_URL:-http://mastra:4111/internal/v1/meal-proposals}
+      MEAL_CONTEXT_SIGNING_KEY: ${MEAL_CONTEXT_SIGNING_KEY:-}
+      MASTRA_INTERNAL_TOKEN: ${MASTRA_INTERNAL_TOKEN:-}
+      MEAL_TOTAL_TIMEOUT_SECONDS: ${MEAL_TOTAL_TIMEOUT_SECONDS:-240}
+      MEAL_AGENT_TIMEOUT_SECONDS: ${MEAL_AGENT_TIMEOUT_SECONDS:-220}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+      - "8000:8000"
+
+  mastra:
+    profiles: ["meal-agent"]
+    build:
+      context: ./mastra
+    environment:
+      LOG_ENV: ${LOG_ENV:-production}
+      PORT: "4111"
+      BACKEND_RECIPE_SEARCH_URL: ${BACKEND_RECIPE_SEARCH_URL:-http://backend:8000/internal/v1/recipes/search}
+      MASTRA_INTERNAL_TOKEN: ${MASTRA_INTERNAL_TOKEN:-}
+      MEAL_AGENT_TIMEOUT_SECONDS: ${MEAL_AGENT_TIMEOUT_SECONDS:-220}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      MEAL_AGENT_MODEL: ${MEAL_AGENT_MODEL:-openrouter/google/gemma-4-26b-a4b-it}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4111/health/ready', { signal: AbortSignal.timeout(2000) }).then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://backend:8000}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+      NEXT_PUBLIC_STOCK_API: ${NEXT_PUBLIC_STOCK_API:-mock}
+      NEXT_PUBLIC_FIREBASE_API_KEY: ${NEXT_PUBLIC_FIREBASE_API_KEY:-demo-key}
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN:-demo-rolling-stock.firebaseapp.com}
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${NEXT_PUBLIC_FIREBASE_PROJECT_ID:-demo-rolling-stock}
+      NEXT_PUBLIC_USE_AUTH_EMULATOR: ${NEXT_PUBLIC_USE_AUTH_EMULATOR:-0}
+      NEXT_PUBLIC_AUTH_EMULATOR_URL: ${NEXT_PUBLIC_AUTH_EMULATOR_URL:-http://127.0.0.1:9099}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3002:3000"
+
+  auth-emulator:
+    profiles: ["auth-emulator"]
+    build:
+      context: .
+      dockerfile: firebase/Dockerfile
+    command:
+      - firebase
+      - emulators:start
+      - --only
+      - auth
+      - --project
+      - ${FIREBASE_PROJECT_ID:-demo-rolling-stock}
+      - --import=/opt/firebase/data
+      - --export-on-exit=/opt/firebase/data
+      - --non-interactive
+    volumes:
+      - firebase_auth_data:/opt/firebase
+      - firebase_emulator_cache:/root/.cache/firebase/emulators
+    ports:
+      - "127.0.0.1:9099:9099"
+      - "127.0.0.1:4000:4000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9099/').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  postgres_data:
+  firebase_auth_data:
+  firebase_emulator_cache:

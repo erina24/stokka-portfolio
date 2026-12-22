@@ -1,0 +1,530 @@
+{
+ "_note": "苦手な物の候補とレシピのタグ(food_tags)。11/28〜29 ひとみ決定:レシピのタグ+子どもが苦手になりやすい物+食物アレルギー表示の29品目(消費者庁 令和8年5月の資料:義務9・推奨20)。グループは food_tag_groups の5つ。code は変えない(レシピのタグ・家族の苦手な物がつながるため)",
+ "food_tags": [
+  {
+   "code": "onion",
+   "name": "たまねぎ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 1
+  },
+  {
+   "code": "green_onion",
+   "name": "ねぎ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 2
+  },
+  {
+   "code": "green_pepper",
+   "name": "ピーマン",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 3
+  },
+  {
+   "code": "paprika",
+   "name": "パプリカ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 4
+  },
+  {
+   "code": "tomato",
+   "name": "トマト",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 5
+  },
+  {
+   "code": "eggplant",
+   "name": "なす",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 6
+  },
+  {
+   "code": "carrot",
+   "name": "にんじん",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 7
+  },
+  {
+   "code": "spinach",
+   "name": "ほうれん草",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 8
+  },
+  {
+   "code": "broccoli",
+   "name": "ブロッコリー",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 9
+  },
+  {
+   "code": "cucumber",
+   "name": "きゅうり",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 10
+  },
+  {
+   "code": "corn",
+   "name": "コーン",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 11
+  },
+  {
+   "code": "mushroom",
+   "name": "きのこ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 12
+  },
+  {
+   "code": "wakame",
+   "name": "わかめ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 13
+  },
+  {
+   "code": "ginger",
+   "name": "しょうが",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 14
+  },
+  {
+   "code": "garlic",
+   "name": "にんにく",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 15
+  },
+  {
+   "code": "shiso",
+   "name": "大葉",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 16
+  },
+  {
+   "code": "kimchi",
+   "name": "キムチ",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 17
+  },
+  {
+   "code": "pickles",
+   "name": "漬物",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 18
+  },
+  {
+   "code": "yam",
+   "name": "やまいも",
+   "kind": "ingredient",
+   "group_code": "vegetables_mushrooms",
+   "sort_order": 19
+  },
+  {
+   "code": "fish",
+   "name": "魚",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 20
+  },
+  {
+   "code": "salmon",
+   "name": "さけ",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 21
+  },
+  {
+   "code": "mackerel",
+   "name": "さば",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 22
+  },
+  {
+   "code": "tarako",
+   "name": "たらこ",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 23
+  },
+  {
+   "code": "salmon_roe",
+   "name": "いくら",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 24
+  },
+  {
+   "code": "fish_paste",
+   "name": "ちくわ・かまぼこ",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 25
+  },
+  {
+   "code": "shrimp",
+   "name": "えび",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 26
+  },
+  {
+   "code": "crab",
+   "name": "かに",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 27
+  },
+  {
+   "code": "squid",
+   "name": "いか",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 28
+  },
+  {
+   "code": "abalone",
+   "name": "あわび",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 29
+  },
+  {
+   "code": "meat",
+   "name": "肉",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 30
+  },
+  {
+   "code": "beef",
+   "name": "牛肉",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 31
+  },
+  {
+   "code": "pork",
+   "name": "豚肉",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 32
+  },
+  {
+   "code": "chicken",
+   "name": "鶏肉",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 33
+  },
+  {
+   "code": "liver",
+   "name": "レバー",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 34
+  },
+  {
+   "code": "offal",
+   "name": "ホルモン",
+   "kind": "ingredient",
+   "group_code": "fish_meat",
+   "sort_order": 35
+  },
+  {
+   "code": "egg",
+   "name": "卵",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 36
+  },
+  {
+   "code": "milk",
+   "name": "牛乳",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 37
+  },
+  {
+   "code": "dairy",
+   "name": "乳製品",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 38
+  },
+  {
+   "code": "cheese",
+   "name": "チーズ",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 39
+  },
+  {
+   "code": "soy_milk",
+   "name": "豆乳",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 40
+  },
+  {
+   "code": "beans",
+   "name": "豆",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 41
+  },
+  {
+   "code": "soybean",
+   "name": "大豆",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 42
+  },
+  {
+   "code": "tofu",
+   "name": "豆腐",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 43
+  },
+  {
+   "code": "atsuage",
+   "name": "厚揚げ",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 44
+  },
+  {
+   "code": "natto",
+   "name": "納豆",
+   "kind": "ingredient",
+   "group_code": "egg_dairy_soy",
+   "sort_order": 45
+  },
+  {
+   "code": "fruit",
+   "name": "果物",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 46
+  },
+  {
+   "code": "apple",
+   "name": "りんご",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 47
+  },
+  {
+   "code": "banana",
+   "name": "バナナ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 48
+  },
+  {
+   "code": "orange",
+   "name": "オレンジ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 49
+  },
+  {
+   "code": "kiwi",
+   "name": "キウイフルーツ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 50
+  },
+  {
+   "code": "peach",
+   "name": "もも",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 51
+  },
+  {
+   "code": "peanut",
+   "name": "落花生(ピーナッツ)",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 52
+  },
+  {
+   "code": "walnut",
+   "name": "くるみ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 53
+  },
+  {
+   "code": "almond",
+   "name": "アーモンド",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 54
+  },
+  {
+   "code": "cashew",
+   "name": "カシューナッツ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 55
+  },
+  {
+   "code": "pistachio",
+   "name": "ピスタチオ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 56
+  },
+  {
+   "code": "macadamia",
+   "name": "マカダミアナッツ",
+   "kind": "ingredient",
+   "group_code": "fruit_nuts",
+   "sort_order": 57
+  },
+  {
+   "code": "curry",
+   "name": "カレー",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 58
+  },
+  {
+   "code": "rice",
+   "name": "ごはん",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 59
+  },
+  {
+   "code": "bread",
+   "name": "パン",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 60
+  },
+  {
+   "code": "noodles",
+   "name": "めん",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 61
+  },
+  {
+   "code": "porridge",
+   "name": "おかゆ",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 62
+  },
+  {
+   "code": "wheat",
+   "name": "小麦",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 63
+  },
+  {
+   "code": "buckwheat",
+   "name": "そば",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 64
+  },
+  {
+   "code": "sesame",
+   "name": "ごま",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 65
+  },
+  {
+   "code": "gelatin",
+   "name": "ゼラチン",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 66
+  },
+  {
+   "code": "mayonnaise",
+   "name": "マヨネーズ",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 67
+  },
+  {
+   "code": "ketchup",
+   "name": "ケチャップ",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 68
+  },
+  {
+   "code": "chocolate",
+   "name": "チョコレート",
+   "kind": "ingredient",
+   "group_code": "snacks_other",
+   "sort_order": 69
+  },
+  {
+   "code": "spicy",
+   "name": "からめ",
+   "kind": "flavor",
+   "group_code": null,
+   "sort_order": 70
+  },
+  {
+   "code": "sour",
+   "name": "すっぱめ",
+   "kind": "flavor",
+   "group_code": null,
+   "sort_order": 71
+  },
+  {
+   "code": "bitter",
+   "name": "にがめ",
+   "kind": "flavor",
+   "group_code": null,
+   "sort_order": 72
+  },
+  {
+   "code": "dessert",
+   "name": "デザート",
+   "kind": "other",
+   "group_code": null,
+   "sort_order": 73
+  },
+  {
+   "code": "soup",
+   "name": "汁物",
+   "kind": "other",
+   "group_code": null,
+   "sort_order": 74
+  },
+  {
+   "code": "sweet",
+   "name": "甘め",
+   "kind": "flavor",
+   "group_code": null,
+   "sort_order": 75
+  }
+ ]
+}

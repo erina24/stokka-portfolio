@@ -1,0 +1,45 @@
+name: Mastra checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  mastra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENROUTER_API_KEY: ""
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate Compose profiles and environment routing
+        run: python3 .github/scripts/check-mastra-compose.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: mastra/package-lock.json
+
+      - name: Install packages
+        working-directory: mastra
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Check syntax
+        working-directory: mastra
+        run: npm run check
+
+      - name: Run tests with stub responses
+        working-directory: mastra
+        run: npm test
+
+      - name: Build Mastra image
+        run: docker build mastra

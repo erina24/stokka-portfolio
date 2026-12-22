@@ -1,0 +1,76 @@
+.guide {
+  margin-block: 0 14px;
+  min-width: 0;
+}
+
+.close {
+  display: block;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: var(--stokka-muted, #54677a);
+  cursor: pointer;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 0.6875rem;
+}
+
+.steps li > :is(span, a) {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  min-height: 54px;
+  border-block-end: 3px solid #e2e7df;
+  color: var(--stokka-muted, #54677a);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e9eeeb;
+  font-weight: 700;
+}
+
+.steps [data-complete="true"] .dot {
+  background: #e7efe2;
+}
+
+.steps [data-complete="true"] > :is(span, a) {
+  border-block-end-color: #a5ac75;
+}
+
+.steps [aria-current="step"] > span {
+  border-block-end-color: #d9bf67;
+  color: var(--stokka-ink, #20354e);
+  font-weight: 700;
+}
+
+.steps [aria-current="step"] .dot {
+  background: var(--stokka-yellow, #f6d356);
+}
+
+.guide :is(a, button):focus-visible {
+  outline: 3px solid var(--stokka-focus, #356989);
+  outline-offset: 2px;
+}
+
+.heading > span {
+  display: inline-block;
+  max-inline-size: 100%;
+}

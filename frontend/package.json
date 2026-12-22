@@ -1,0 +1,31 @@
+{
+  "name": "rolling-stock-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "test:stock-form-payload": "node tests/run-stock-form-payload-tests.cjs",
+    "test:cook-preview": "node tests/run-cook-preview-tests.cjs",
+    "test:stock-expiry": "node tests/run-stock-expiry-tests.cjs",
+    "test:stock-tags": "node tests/run-stock-tags-tests.cjs",
+    "test:stock-templates": "node tests/run-stock-templates-tests.cjs",
+    "test:stock-edit": "node tests/run-stock-edit-tests.cjs",
+    "test:recipe-audience": "node tests/run-recipe-audience-tests.cjs"
+  },
+  "dependencies": {
+    "firebase": "12.19.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.6",
+    "@types/react": "19.1.13",
+    "@types/react-dom": "19.1.9",
+    "prettier": "^3.10.1",
+    "typescript": "5.9.2"
+  }
+}

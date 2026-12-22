@@ -1,0 +1,60 @@
+.header {
+  flex-wrap: wrap;
+}
+
+.trigger {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--rs-line);
+  border-radius: 10px;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dialog {
+  width: min(calc(100% - 32px), 400px);
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid var(--rs-line);
+  border-radius: 20px;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+}
+
+.dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(32 53 78 / 42%);
+}
+
+.dialog h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.dialog p {
+  margin: 0 0 14px;
+}
+
+.error {
+  color: #a33c37;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.actions button {
+  min-height: 44px;
+  padding-inline: 6px;
+}

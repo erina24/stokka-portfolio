@@ -1,0 +1,25 @@
+.icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 32px auto 16px;
+  border-radius: 50%;
+  background: #fff3c7;
+  color: var(--rs-ink, #20354e);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.title,
+.lead {
+  text-align: center;
+}
+
+.notice {
+  margin: 16px 0 20px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff3c7;
+  font-size: 13px;
+}

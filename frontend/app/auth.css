@@ -1,0 +1,97 @@
+/* ログイン・新規登録・パスワード再設定・TOP の画面の見た目。
+   部品(入力欄・ボタン)は items/stock.css を借り、ここではモック(D案)とのちがいだけを足す。 */
+.rs-app.auth {
+  background: var(--rs-paper); /* モックの TOP・ログインは白 */
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--rs-muted);
+  font-size: 12px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--rs-line);
+  content: "";
+}
+.auth-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rs-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.auth-links {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  color: var(--rs-muted);
+  font-size: 13px;
+}
+.auth-links p {
+  margin: 0;
+}
+.auth-links a {
+  color: var(--rs-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* TOP 画面(表紙) */
+.rs-main.top {
+  display: grid;
+  justify-items: center;
+  min-height: 100%;
+  padding-top: 64px;
+  text-align: center;
+}
+.top-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.top-sub {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.top-image {
+  width: 100%;
+  height: auto;
+  margin: 36px 0 24px;
+}
+.top-copy {
+  margin: 0 0 32px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.top-login {
+  margin: 18px 0 0;
+  color: var(--rs-muted);
+  font-size: 13px;
+}
+.top-login a {
+  color: var(--rs-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* パスワード再設定:メールを送れたとき */
+.auth-ok {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #e5f3ea;
+  color: #2e5a40;
+}

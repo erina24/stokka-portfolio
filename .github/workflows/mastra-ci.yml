@@ -1,0 +1,26 @@
+name: Mastra CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "mastra/**"
+      - "compose.yaml"
+      - ".env.example"
+      - ".github/scripts/check-mastra-compose.py"
+      - ".github/workflows/mastra-*.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mastra/**"
+      - "compose.yaml"
+      - ".env.example"
+      - ".github/scripts/check-mastra-compose.py"
+      - ".github/workflows/mastra-*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mastra:
+    uses: ./.github/workflows/mastra-checks.yml

@@ -1,0 +1,67 @@
+/* 用途タグ(#134)。色・角の丸みは stock.css の rs-chip にそろえる */
+.label {
+  font-weight: 500;
+}
+.selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.selected li {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rs-button);
+  border-radius: 99px;
+  background: #fffbea;
+}
+.tag {
+  padding: 6px 0 6px 11px;
+  font-size: 13px;
+}
+.remove {
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--rs-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.inputRow {
+  display: flex;
+  gap: 8px;
+}
+.inputRow input {
+  flex: 1;
+  min-width: 0;
+}
+.inputRow :global(.rs-btn) {
+  flex-shrink: 0;
+  width: auto;
+  padding: 0 16px;
+}
+/* 一覧のカードに出すタグ */
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 3px;
+  color: var(--rs-muted);
+  font-size: 12px;
+}
+/* 一覧の「タグでしぼる」 */
+.filter {
+  margin: -6px 0 15px;
+}
+.filter :global(.rs-chip) {
+  min-height: 40px;
+  cursor: pointer;
+}
+.filter :global(.rs-chip[aria-pressed="true"]) {
+  border-color: var(--rs-button);
+  background: #fffbea;
+  color: var(--rs-ink);
+}
